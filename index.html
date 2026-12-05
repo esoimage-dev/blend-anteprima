@@ -2205,6 +2205,48 @@ body.past .deck.swap-in .tt .disc, .deck.swap-in .disc { translate: 0 0; opacity
 /* dissolvenza dei video più breve */
 #locale .media video { transition: opacity .35s ease; }
 @media (min-width: 901px) { #locale .hd { max-width: min(1060px, 100%); margin-inline: auto; } }
+
+/* ---------- v60: desktop più compatto in tutte le sezioni ---------- */
+.rvh { display: grid; gap: .9rem; } .rvs { display: none; }
+@media (min-width: 901px) {
+  /* Le serate: tutta la sezione entra nello schermo */
+  #serate > .w { zoom: .7; }
+  #serate { padding-block: clamp(3rem, 5.5vw, 5rem); }
+  /* La cucina: più piccola */
+  #cucina > .w { zoom: .8; }
+  #cucina { padding-block: clamp(3.5rem, 6.5vw, 6rem); }
+  /* Drink list: un po' più piccola, intestazione più bassa */
+  #carta > .w { zoom: .86; }
+  #carta .hd { margin-bottom: clamp(1.4rem, 3vw, 2.6rem); }
+  /* Recensioni: niente scorrimento laterale, prove tutte in fila e più piccole, voti in alto a destra */
+  #resta { padding-block: clamp(3.5rem, 6.5vw, 6rem); }
+  .rvs { display: flex; justify-content: flex-end; gap: 1.6rem; margin: 0; }
+  .rvs span { display: inline-flex; align-items: baseline; gap: .45rem; font-size: .9rem; color: var(--ash); }
+  .rvs b { font: 900 2.4rem/1 var(--f-sign); color: var(--sign); text-shadow: 0 0 18px rgba(252, 198, 80, .35); }
+  .rvs span + span b { color: var(--bone); text-shadow: none; font-size: 1.8rem; }
+  #rv { zoom: .78; }
+  #rv .track { justify-content: center; overflow: visible; width: auto; cursor: auto; scroll-snap-type: none; padding-inline: 2rem; gap: 1.8rem; }
+  #rv .track > .score, #rv .rv-bar { display: none; }
+  /* Dove siamo: indirizzo più piccolo, mappa e fiammiferi interi con un po' d'aria */
+  #dove .addr { font-size: clamp(3rem, 8.6vw, 9.4rem); }
+  #dove .map { width: min(100%, 1000px, calc((100vh - 240px) * 1.78)); margin: clamp(2.4rem, 4vw, 3.6rem) auto clamp(3rem, 5vw, 4.4rem); }
+  /* Candidature: la finestra un po' più piccola, con più aria */
+  .job .jsheet { zoom: .86; }
+}
+@media (min-width: 901px) and (max-width: 1366px) { #rv { zoom: .72; } }
+
+/* sezioni ridotte: occupano comunque tutta la larghezza e restano centrate, con gli stessi margini del resto */
+@media (min-width: 901px) {
+  #aperiblend > .w { --z: .78; } #serate > .w { --z: .7; } #cucina > .w { --z: .8; } #carta > .w { --z: .86; }
+  #aperiblend > .w, #serate > .w, #cucina > .w, #carta > .w { width: 100%; max-width: calc(1440px / var(--z)); padding-left: calc(var(--gut) / var(--z)); padding-right: calc(clamp(16px, 4vw, 64px) / var(--z)); }
+}
+/* cucina: carosello più piccolo senza zoom (lo scorrimento resta preciso) */
+@media (min-width: 901px) {
+  .kit { --pw: min(920px, calc(100vw - 2 * var(--pad) - var(--peek))); --ph: clamp(380px, 54svh, 500px); margin-top: clamp(1.4rem, 3vw, 2.4rem); }
+  .kp-t { font-size: clamp(2.8rem, 6.2vw, 6.6rem); }
+  .kit-tabs .kt { font-size: .92em; }
+}
+@media (min-width: 901px) { .kit .page { zoom: .86; } }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2498,7 +2540,6 @@ body.past .deck.swap-in .tt .disc, .deck.swap-in .disc { translate: 0 0; opacity
           </div>
         </div>
       </div>
-      <p class="proto">Prototipo: le serate arrivano dal back office. Alberto carica locandina, data e orario dal telefono e la serata compare qui e nell'hero.</p>
     </div>
   </section>
 
@@ -2533,7 +2574,6 @@ body.past .deck.swap-in .tt .disc, .deck.swap-in .disc { translate: 0 0; opacity
         <p class="voice">Prezzi, vini, birre alla spina e analcolici sono nel menu completo.</p>
         <a class="btn ghost cut" href="https://blendfoodanddrink.it/doc/Menu-blend-food-and-drink.pdf" target="_blank" rel="noopener"><span class="r">Menu completo</span></a>
       </div>
-      <p class="proto">Prototipo: la carta è un'edizione gestita dal back office. Le foto dei bicchieri sono di repertorio, una per carattere, e verranno sostituite dallo shooting dei cocktail attuali.</p>
     </div>
   </section>
 
@@ -2541,7 +2581,7 @@ body.past .deck.swap-in .tt .disc, .deck.swap-in .disc { translate: 0 0; opacity
     <div class="w">
       <div class="hd">
         <h2 class="sign">Il giorno dopo,<br><em>ne parlano così.</em></h2>
-        <p>Recensioni vere, scelte dal locale. Le altre sono su Google e Tripadvisor.</p>
+        <div class="rvh"><p class="rvs"><span><b>4,7</b> Tripadvisor</span><span><b>4,4</b> Google</span></p><p>Recensioni vere, scelte dal locale. Le altre sono su Google e Tripadvisor.</p></div>
       </div>
     </div>
     <div class="rv" id="rv">
@@ -3044,7 +3084,7 @@ const CMS = {
   const glassEl = $("#glass");
   window.__fitGlass = () => {
     if (innerWidth <= 900) { glassEl.style.zoom = ""; window.__fitFile(); return; }
-    glassEl.style.zoom = ""; window.__fitFile(); const h = glassEl.offsetHeight, k = Math.min(1, (innerHeight - 110) / h);
+    glassEl.style.zoom = ""; window.__fitFile(); const h = glassEl.getBoundingClientRect().height, k = Math.min(1, (innerHeight - 110) / h);
     glassEl.style.zoom = k < 1 ? k.toFixed(3) : "";
   };
   addEventListener("resize", () => window.__fitGlass());
