@@ -2210,7 +2210,7 @@ body.past .deck.swap-in .tt .disc, .deck.swap-in .disc { translate: 0 0; opacity
 .rvh { display: grid; gap: .9rem; } .rvs { display: none; }
 @media (min-width: 901px) {
   /* Le serate: tutta la sezione entra nello schermo */
-  #serate > .w { zoom: .7; }
+  #serate > .w { zoom: .78; }
   #serate { padding-block: clamp(3rem, 5.5vw, 5rem); }
   /* La cucina: più piccola */
   #cucina > .w { zoom: .8; }
@@ -2237,7 +2237,7 @@ body.past .deck.swap-in .tt .disc, .deck.swap-in .disc { translate: 0 0; opacity
 
 /* sezioni ridotte: occupano comunque tutta la larghezza e restano centrate, con gli stessi margini del resto */
 @media (min-width: 901px) {
-  #aperiblend > .w { --z: .78; } #serate > .w { --z: .7; } #cucina > .w { --z: .8; } #carta > .w { --z: .86; }
+  #aperiblend > .w { --z: .78; } #serate > .w { --z: .78; } #cucina > .w { --z: .8; } #carta > .w { --z: .86; }
   #aperiblend > .w, #serate > .w, #cucina > .w, #carta > .w { width: 100%; max-width: calc(1440px / var(--z)); padding-left: calc(var(--gut) / var(--z)); padding-right: calc(clamp(16px, 4vw, 64px) / var(--z)); }
 }
 /* cucina: carosello più piccolo senza zoom (lo scorrimento resta preciso) */
@@ -2247,6 +2247,47 @@ body.past .deck.swap-in .tt .disc, .deck.swap-in .disc { translate: 0 0; opacity
   .kit-tabs .kt { font-size: .92em; }
 }
 @media (min-width: 901px) { .kit .page { zoom: .86; } }
+
+/* ---------- v61: niente linee fra le sezioni; cucina pulita; fogliettino rettangolare ---------- */
+.ch + .ch, footer, .more, .coda { border-top: 0 !important; }
+@media (min-width: 901px) {
+  /* cucina: via le frecce (si scorre con le schede, il trascinamento e la tastiera); la portata dopo si intravede appena, solo la foto e molto spenta */
+  .kit-arr { display: none !important; }
+  .kit { --gap: clamp(3rem, 6vw, 6.5rem); --peek: clamp(56px, 7vw, 120px); }
+  .kp > :not(.kp-ph) { opacity: calc(1 - var(--a, 0) * 1.6); transition: opacity .3s; }
+  .kp > .kp-ph { opacity: calc(1 - var(--a, 0) * .78); }
+  /* fogliettino de Il locale: più largo che alto, testo più piccolo */
+  #locale .mosaic .txt { grid-column: 1 / span 4; }
+  #locale .scrap { padding: 1.7rem 1.9rem 1.6rem; }
+  #locale .scrap p { font-size: .9rem !important; line-height: 1.55 !important; }
+  #locale .scrap .hand { font-size: 1.1rem; margin-top: .7rem; }
+  #locale .scrap .hand .arr { width: 1.7rem; }
+}
+/* Le serate su desktop: le locandine al centro e grandi, titolo e biglietto a sinistra, pellicola a destra */
+@media (min-width: 901px) {
+  .sera { grid-template-columns: auto minmax(0, 1fr) auto !important; grid-template-rows: auto 1fr !important; align-items: center !important; column-gap: clamp(1.5rem, 3vw, 3.5rem) !important; }
+  .sera-t { grid-column: 1 !important; grid-row: 1 !important; align-self: end !important; }
+  .sera .slip { grid-column: 1 !important; grid-row: 2 !important; justify-self: start !important; align-self: start !important; margin: clamp(1.4rem, 2.6vw, 2.4rem) 0 0 .4rem !important; }
+  .sera .pile { grid-column: 2 !important; grid-row: 1 / 3 !important; justify-self: center !important; align-self: center !important; width: clamp(320px, 31vw, 470px) !important; margin: 0 !important; }
+  .film2 { grid-column: 3 !important; grid-row: 1 / 3 !important; align-self: center !important; justify-self: end !important; width: clamp(230px, 21vw, 330px) !important; margin: 0 !important; }
+}
+
+/* ---------- v61b: recensioni più vive, cartellini leggibili, mappa più grande ---------- */
+/* cartellini: l'ombra su una copia sotto, non sul blocco col testo (il testo spariva) */
+.pz .tag { filter: none !important; isolation: isolate; }
+.pz .tag::before { display: block !important; content: ""; position: absolute; inset: 0; left: 0; top: 0; width: auto; height: auto; margin: 0; border-radius: 0; z-index: -1; background: inherit; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .4)) drop-shadow(2px 6px 6px rgba(0, 0, 0, .35)); }
+@media (min-width: 901px) {
+  /* bacheca meno ordinata: altezze diverse e prove che si sovrappongono un po' */
+  #rv .track { align-items: flex-start; gap: 0; padding-top: 3.2rem; padding-bottom: 4.6rem; }
+  #rv .track > .pz:nth-of-type(1) { margin-top: 1.6rem; }
+  #rv .track > .pz:nth-of-type(2) { margin-top: 5.2rem; margin-left: -1.2rem; z-index: 2; }
+  #rv .track > .pz:nth-of-type(3) { margin-top: 0; margin-left: -.4rem; z-index: 4; }
+  #rv .track > .pz:nth-of-type(4) { margin-top: 6.4rem; margin-left: -1.6rem; z-index: 3; }
+  #rv .track > .pz:nth-of-type(5) { margin-top: 1rem; margin-left: .6rem; }
+  /* mappa un po' più grande */
+  #dove .map { width: min(100%, 1180px, calc((100vh - 150px) * 1.78)); }
+  .facts { border-top: 0; }
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -3103,7 +3144,7 @@ const CMS = {
   /* ---------- recensioni ---------- */
   /* ogni recensione è una prova lasciata sul tavolo: scontrino, scheda, sottobicchiere, pagina, tovagliolo */
   const KISS = `<img class="kiss" src="img/vera/bacio.webp" alt="" width="360" height="372" aria-hidden="true">`;
-  const rot = [-3.5, 2.5, -1.5, 3, -2.5], tagRot = [-4, 3, -2, 5, -3];
+  const rot = [-6, 4.5, -2.5, 7, -4.5], tagRot = [-6, 5, -3, 8, -5];
   const KIND = { rc: "scontrino", ix: "scheda", co: "sottobicchiere", pg: "pagina strappata", nk: "tovagliolo" }, TAGGED = { co: 1, nk: 1 };
   /* lo spago del cartellino: un anello chiuso che passa nell'occhiello, con il nodo in fondo. Ogni cartellino ha il suo */
   const twine = (a, b, k, t) => `<svg class="twn" viewBox="0 0 164 86"><g class="sh"><path d="${a}"/><path d="${b}"/></g><g class="bs"><path d="${a}"/><path d="${b}"/><path d="${t}"/></g><g class="tx"><path d="${a}"/><path d="${b}"/><path d="${t}"/></g><ellipse class="kn" cx="${k[0]}" cy="${k[1]}" rx="3.1" ry="2.5" transform="rotate(${k[2]} ${k[0]} ${k[1]})"/><circle class="eye" cx="18.7" cy="43" r="2.7"/></svg>`;
@@ -3451,7 +3492,7 @@ const CMS = {
     const SEL = ".ticket, .scrap, .tape, .file, .page, .pz, .slip, .next, .deck .dl, .secret, .jpaper";
     const nudge = (el) => { el.classList.add("rp"); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove("rp"))); };
     const tutti = () => $$(SEL).forEach(nudge);
-    if ("IntersectionObserver" in window) { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) nudge(e.target); }), { rootMargin: "60px 0px" }); $$(SEL).forEach((el) => io.observe(el)); }
+    if ("IntersectionObserver" in window) { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { nudge(e.target); io.unobserve(e.target); } }), { rootMargin: "60px 0px" }); $$(SEL).forEach((el) => io.observe(el)); }
     if (document.fonts) { document.fonts.ready.then(tutti); document.fonts.addEventListener && document.fonts.addEventListener("loadingdone", tutti); }
     addEventListener("load", () => setTimeout(tutti, 300));
   })();
