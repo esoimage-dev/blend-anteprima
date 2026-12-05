@@ -2185,6 +2185,26 @@ body.past .deck.swap-in .tt .disc, .deck.swap-in .disc { translate: 0 0; opacity
 
 /* ---------- v57: fascicoli, i margini li calcola lo script sull'area del foglio davanti; il nastro non copre la prima riga ---------- */
 @media (max-width: 900px) { .file[data-v="0"] .clip, .file:not([data-v]) .clip { top: -20px; left: -40px; transform: scale(.72) rotate(-40deg); } }
+
+/* ---------- v59: desktop meno grande (MacBook Air e simili) ---------- */
+@media (min-width: 901px) {
+  /* hero: "Mescoliamo bene" 15% più piccolo */
+  .hero .w.fin .kick { font-size: clamp(2.2rem, 6.3vw, 7.6rem); }
+  /* Il locale: titolo 10% più piccolo, mosaico più stretto e meno alto */
+  #locale .hd h2 { font-size: clamp(2.4rem, 5.04vw, 6.4rem); }
+  #locale .hd { margin-bottom: clamp(1.8rem, 3.6vw, 3.2rem); }
+  #locale { padding-block: clamp(3.5rem, 7vw, 6.5rem); }
+  #locale .mosaic { max-width: min(1060px, 100%); margin-inline: auto; }
+  #locale .mosaic .m1 { aspect-ratio: 16 / 9; }
+  #locale .mosaic .txt { padding-right: .6rem; }
+  #locale .scrap { padding: 2.1rem 2.1rem 2.2rem; }
+  /* Aperiblend: tutta la sezione in piccolo */
+  #aperiblend > .w { zoom: .78; }
+  #aperiblend { padding-block: clamp(3.5rem, 7vw, 6.5rem); }
+}
+/* dissolvenza dei video più breve */
+#locale .media video { transition: opacity .35s ease; }
+@media (min-width: 901px) { #locale .hd { max-width: min(1060px, 100%); margin-inline: auto; } }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -3293,8 +3313,8 @@ const CMS = {
       v.loop = false; v.removeAttribute("loop");
       if (/shake/.test(v.dataset.src)) { v.defaultPlaybackRate = .8; v.playbackRate = .8; }
       v.addEventListener("play", () => { if (/shake/.test(v.dataset.src)) v.playbackRate = .8; });
-      v.addEventListener("timeupdate", () => { if (v.duration && (v.duration - v.currentTime) / (v.playbackRate || 1) < .95) v.classList.add("fo"); });
-      v.addEventListener("ended", () => { if (!want.has(v)) return; setTimeout(() => { try { v.currentTime = 0; } catch (e) {} tryPlay(v); requestAnimationFrame(() => v.classList.remove("fo")); }, 450); });
+      v.addEventListener("timeupdate", () => { if (v.duration && (v.duration - v.currentTime) / (v.playbackRate || 1) < .4) v.classList.add("fo"); });
+      v.addEventListener("ended", () => { if (!want.has(v)) return; setTimeout(() => { try { v.currentTime = 0; } catch (e) {} tryPlay(v); requestAnimationFrame(() => v.classList.remove("fo")); }, 100); });
     });
     let locIn = false;
     if (loc.length) {
@@ -3456,9 +3476,9 @@ const CMS = {
     $$(".split").forEach((s) => {
       const win = $(".win", s), media = win.querySelector("img, video");
       if (innerWidth > 900) {
-        const w = win.getBoundingClientRect().width;
+        const w = win.offsetWidth;
         G.set(win, { width: 0 });
-        const tl = reveal(G.timeline().to(win, { width: w, duration: .85, ease: "power2.inOut" }), s, "top 80%");
+        const tl = reveal(G.timeline().to(win, { width: w, duration: .85, ease: "power2.inOut", onComplete: () => G.set(win, { clearProps: "width" }) }), s, "top 80%");
         addEventListener("resize", () => { if (tl.progress() === 1) G.set(win, { clearProps: "width" }); });
       } else {
         reveal(G.timeline().from(media, { clipPath: "inset(0 30% 0 30%)", duration: .7, ease: "power2.inOut" }), win, "top 88%");
